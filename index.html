@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You 🔐</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1b0513;
+    color: #ffdbe6;
+    font-family: Georgia, serif;
+    text-align: center;
+    padding: 70px 22px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- LOCK SCREEN ---------- */
+  #lock {
+    max-width: 380px;
+    width: 100%;
+    animation: fadeIn .6s ease both;
+  }
+  #lock .emoji { font-size: 3.4em; margin-bottom: 18px; }
+  #lock h1 {
+    font-size: 1.6em;
+    color: #ff6b95;
+    font-family: cursive;
+    margin-bottom: 10px;
+  }
+  #lock .hint {
+    font-size: 0.95em;
+    color: #e8b9c9;
+    font-style: italic;
+    margin-bottom: 26px;
+  }
+  input {
+    width: 100%;
+    padding: 15px 18px;
+    font-size: 1.15em;
+    text-align: center;
+    letter-spacing: .25em;
+    border-radius: 12px;
+    border: 1px solid rgba(255,107,149,.5);
+    background: rgba(255,255,255,.06);
+    color: #ffdbe6;
+    outline: none;
+    font-family: inherit;
+    transition: border .25s ease, box-shadow .25s ease;
+  }
+  input:focus {
+    border-color: #ff6b95;
+    box-shadow: 0 0 0 4px rgba(255,107,149,.15);
+  }
+  button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.05em;
+    font-family: inherit;
+    letter-spacing: .04em;
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #e0386a, #a30f34);
+    box-shadow: 0 10px 26px rgba(196,20,80,.5);
+    transition: transform .2s ease;
+  }
+  button:hover { transform: translateY(-2px); }
+  button:active { transform: translateY(0); }
+
+  #error {
+    color: #ff8fa8;
+    font-size: .95em;
+    margin-top: 14px;
+    height: 1.2em;
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  #error.show { opacity: 1; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%     { transform: translateX(-9px); }
+    40%     { transform: translateX(9px); }
+    60%     { transform: translateX(-6px); }
+    80%     { transform: translateX(6px); }
+  }
+  .shake { animation: shake .45s ease; }
+
+  /* ---------- LETTER ---------- */
+  #letter {
+    display: none;
+    max-width: 620px;
+    width: 100%;
+  }
+  #letter.show { display: block; animation: fadeIn 1s ease both; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  #letter h1 {
+    font-size: 2.4em;
+    color: #ff6b95;
+    font-family: cursive;
+    margin-bottom: 30px;
+  }
+  #letter p {
+    font-size: 1.12em;
+    line-height: 1.9;
+    margin: 0 auto 22px;
+  }
+  #letter .small {
+    font-size: .95em;
+    color: #e8b9c9;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div id="lock">
+  <div class="emoji">🔐</div>
+  <h1>this one's locked</h1>
+  <p class="hint">hint: a special name given by my princess😉</p>
+
+  <input id="code" type="password" inputmode="numeric" placeholder="••••" autocomplete="off">
+  <button id="unlockBtn">Unlock 💗</button>
+  <p id="error"></p>
+</div>
+
+<!-- ============ THE LETTER ============ -->
+<div id="letter">
+  <h1>hey ruchupuchu❤️</h1>
+
+  <p>okay so this is kinda extra, i know. but i wanted to say this properly instead of just dropping a "ily" in the middle of some random chat.</p>
+
+  <p>you know what i actually like the most? the boring stuff. sitting with you doing nothing. sending you couple reels on insta and you stealing my things and me pretending to be annoyed. the way you say "hmm" when you are thinking something playful about me. that is the stuff i would miss the most if it ever went away.</p>
+
+  <p>i do not need some big dramatic thing. i just like that you are the first person i want to tell stuff to maybe it is good tea, bad tea or dumb tea. all of it.</p>
+
+  <p>so yeah. i love you so so much and lastly i would say TUU PAGALLL</p>
+
+  <p class="small">now stop smiling at your phone and come here because you already smell like me my sweet little baby 😌</p>
+</div>
+
+<script>
+  // ═══════════════════════════════════════
+  //   ✏️  CHANGE YOUR PASSCODE HERE
+  // ═══════════════════════════════════════
+  const PASSCODE = "sunshine";   // <-- put your real code here
+  // ═══════════════════════════════════════
+
+  const lock      = document.getElementById('lock');
+  const letter    = document.getElementById('letter');
+  const input     = document.getElementById('code');
+  const unlockBtn = document.getElementById('unlockBtn');
+  const error     = document.getElementById('error');
+
+  function tryUnlock() {
+    if (input.value.trim() === PASSCODE) {
+      error.classList.remove('show');
+      lock.style.display = 'none';
+      letter.classList.add('show');
+      window.scrollTo(0, 0);
+    } else {
+      error.textContent = "nope, not that one 🥲 try again";
+      error.classList.add('show');
+      lock.classList.add('shake');
+      input.value = '';
+      input.focus();
+      setTimeout(() => lock.classList.remove('shake'), 500);
+    }
+  }
+
+  unlockBtn.addEventListener('click', tryUnlock);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') tryUnlock();
+  });
+
+  input.focus();
+</script>
+</body>
+</html>
